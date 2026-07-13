@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuaKali Link - Tool Exchange System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔧 JuaKali Link</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('search')">Find Tools</a>
+                <a href="#" onclick="showSection('my-tools')">My Tools</a>
+                <a href="#" onclick="showSection('exchanges')">Exchanges</a>
+                <a href="#" onclick="showSection('emergency')">Emergency</a>
+                <a href="#" id="authLink" onclick="toggleAuth()">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Welcome to JuaKali Link</h2>
+                <p>Connect with fellow artisans. Find the tools you need. Share what you have.</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>🔍 Find Tools</h3>
+                        <p>Search for tools within your area. See who has what and how far away they are.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📦 List Your Tools</h3>
+                        <p>Earn passive income by renting out your idle tools to fellow artisans.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⭐ Build Trust</h3>
+                        <p>Rate and review exchanges. Build your reputation in the community.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🚨 Emergency Help</h3>
+                        <p>Need a tool urgently? Broadcast an emergency request to nearby artisans.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section">
+            <h2>🔍 Find Tools</h2>
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Enter tool name (e.g., welding, saw)" class="form-control">
+                <select id="radiusSelect" class="form-control">
+                    <option value="1">1 km</option>
+                    <option value="2" selected>2 km</option>
+                    <option value="5">5 km</option>
+                    <option value="10">10 km</option>
+                </select>
+                <button onclick="searchTools()" class="btn btn-primary">Search</button>
+            </div>
+            <div id="searchResults"></div>
+        </section>
+
+        <!-- My Tools Section -->
+        <section id="my-tools" class="section">
+            <h2>📦 My Tools</h2>
+            <button onclick="showAddTool()" class="btn btn-success">+ Add New Tool</button>
+            <div id="addToolForm" class="add-tool-form" style="display:none;">
+                <h3>Add New Tool</h3>
+                <input type="text" id="toolName" placeholder="Tool Name" class="form-control">
+                <textarea id="toolDescription" placeholder="Description (optional)" class="form-control"></textarea>
+                <select id="toolCondition" class="form-control">
+                    <option value="new">New</option>
+                    <option value="good" selected>Good</option>
+                    <option value="worn">Worn</option>
+                </select>
+                <input type="number" id="toolPrice" placeholder="Price per day (Ksh)" class="form-control">
+                <input type="number" id="toolDeposit" placeholder="Deposit required (Ksh, optional)" class="form-control">
+                <button onclick="addTool()" class="btn btn-primary">Save Tool</button>
+                <button onclick="hideAddTool()" class="btn btn-secondary">Cancel</button>
+            </div>
+            <div id="myToolsList"></div>
+        </section>
+
+        <!-- Exchanges Section -->
+        <section id="exchanges" class="section">
+            <h2>🔄 My Exchanges</h2>
+            <div class="exchange-filters">
+                <button onclick="loadExchanges('all')" class="btn btn-sm btn-primary">All</button>
+                <button onclick="loadExchanges('requested')" class="btn btn-sm btn-warning">Requested</button>
+                <button onclick="loadExchanges('accepted')" class="btn btn-sm btn-info">Accepted</button>
+                <button onclick="loadExchanges('active')" class="btn btn-sm btn-info">Active</button>
+                <button onclick="loadExchanges('completed')" class="btn btn-sm btn-success">Completed</button>
+            </div>
+            <div id="exchangesList"></div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section id="emergency" class="section">
+            <h2>🚨 Emergency Help</h2>
+            <div class="emergency-form">
+                <h3>Request Emergency Tool</h3>
+                <input type="text" id="emergencyTool" placeholder="Tool needed urgently" class="form-control">
+                <textarea id="emergencyDescription" placeholder="Describe your situation" class="form-control"></textarea>
+                <select id="emergencyRadius" class="form-control">
+                    <option value="1">1 km</option>
+                    <option value="2" selected>2 km</option>
+                    <option value="5">5 km</option>
+                </select>
+                <button onclick="createEmergency()" class="btn btn-danger">🚨 Broadcast Emergency</button>
+            </div>
+            <div id="emergencyList">
+                <h3>Nearby Emergencies</h3>
+                <div id="nearbyEmergencies"></div>
+            </div>
+        </section>
+
+        <!-- Auth Section (Login/Register) -->
+        <section id="auth" class="section 
+        >
+            <div class="auth-container">
+                <div id="loginForm">
+                    <h2>Login</h2>
+                    <input type="text" id="loginPhone" placeholder="Phone Number" class="form-control">
+                    <input type="password" id="loginPassword" placeholder="Password" class="form-control">
+                    <button onclick="login()" class="btn btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+                </div>
+                <div id="registerForm" style="display:none;">
+                    <h2>Register</h2>
+                    <input type="text" id="regPhone" placeholder="Phone Number" class="form-control">
+                    <input type="text" id="regName" placeholder="Full Name" class="form-control">
+                    <select id="regTrade" class="form-control">
+                        <option value="welder">Welder</option>
+                        <option value="carpenter">Carpenter</option>
+                        <option value="mechanic">Mechanic</option>
+                        <option value="tailor">Tailor</option>
+                        <option value="electrician">Electrician</option>
+                    </select>
+                    <input type="text" id="regLocation" placeholder="Location (Landmark or GPS)" class="form-control">
+                    <input type="password" id="regPassword" placeholder="Password" class="form-control">
+                    <button onclick="register()" class="btn btn-success">Register</button>
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 JuaKali Link. Empowering Kenya's Artisans.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

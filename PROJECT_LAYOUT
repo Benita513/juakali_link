@@ -1,0 +1,29 @@
+juakali_link/
+├── backend/
+│   ├── app.py                 # Main Flask application
+│   ├── config.py              # Configuration settings
+│   ├── database.py            # Database connection and setup
+│   ├── models.py              # Database models
+│   ├── routes/
+│   │   ├── auth.py            # Authentication routes
+│   │   ├── tools.py           # Tool management routes
+│   │   ├── exchanges.py       # Exchange management routes
+│   │   ├── emergency.py       # Emergency routes
+│   │   └── admin.py           # Admin routes
+│   ├── services/
+│   │   ├── auth_service.py    # Authentication logic
+│   │   ├── search_service.py  # Search logic with Haversine
+│   │   └── exchange_service.py # Exchange state machine
+│   └── utils/
+│       ├── helpers.py         # Helper functions
+│       └── validators.py      # Input validation
+├── frontend/
+│   ├── index.html             # Main webpage
+│   ├── css/
+│   │   └── style.css          # Stylesheet
+│   └── js/
+│       └── app.js             # Frontend JavaScript
+├── database/
+│   └── schema.sql             # MySQL schema
+├── requirements.txt           # Python dependencies
+└── .env                       # Environment variables
